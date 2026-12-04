@@ -2,8 +2,6 @@
 
 [**Open / install Cafeteria Queue**](https://cafq.netlify.app/#install)
 
-The new installation address is awaiting publication.
-
 ## iPhone / iPad
 
 1. Open the link above in **Safari**.
