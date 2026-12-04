@@ -1,0 +1,8 @@
+{
+  "name": "cafeteria-queue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check netlify/edge-functions/cafq-proxy.js"
+  }
+}
