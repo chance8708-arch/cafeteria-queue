@@ -137,6 +137,45 @@ def queue_view(state, selected_class=""):
     }
 
 
+def lunch_view(state, period, selected_class=""):
+    """Show one lunch period without changing the supervisor's class order."""
+    if period not in ("junior", "senior"):
+        raise ValueError("Choose a lunch period.")
+    view = queue_view(state, selected_class)
+    rows = []
+    for row in view["rows"]:
+        grade = int(row["class_name"][:-1])
+        if (period == "junior" and grade <= 8) or (period == "senior" and grade >= 9):
+            rows.append(row)
+
+    current = None
+    next_class = None
+    finished = []
+    for row in rows:
+        if row["status"] == "Finished":
+            finished.append(row["class_name"])
+        elif row["status"] == "Current":
+            current = row["class_name"]
+        elif next_class is None:
+            next_class = row["class_name"]
+
+    # The next class belongs to the selected lunch, even before that lunch starts.
+    for row in rows:
+        if row["status"] not in ("Current", "Finished"):
+            row["status"] = "Next" if row["class_name"] == next_class else "Waiting"
+    view.update({
+        "rows": rows, "current": current, "next": next_class,
+        "finished": finished, "served": len(finished), "total": len(rows),
+        "complete": bool(rows) and len(finished) == len(rows), "empty": not rows,
+        "start_time": "12:00" if period == "junior" else "12:45",
+        "selected_status": None,
+    })
+    for row in rows:
+        if row["class_name"] == view["selected"]:
+            view["selected_status"] = row["status"]
+    return view
+
+
 def transition(state, action, payload=None):
     """Return new data; a bad action never mutates the original state."""
     validate_state(state)
@@ -171,8 +210,10 @@ def transition(state, action, payload=None):
     return data
 
 
-def browser_view(state_json, selected_class=""):
+def browser_view(state_json, selected_class="", period=""):
     """JSON bridge called by the hosted website's Python runtime."""
+    if period:
+        return json.dumps(lunch_view(json.loads(state_json), period, selected_class))
     return json.dumps(queue_view(json.loads(state_json), selected_class))
 
 
