@@ -1,6 +1,6 @@
 # Run from source
 
-1. Open [Source_Code.zip](../Source_Code.zip) and choose **Download raw file**.
+1. Download the [current Source_Code.zip](https://cafq.netlify.app/Source_Code.zip).
 2. Extract that archive. It contains the complete app, including the `web` and `drizzle` folders. The Python files shown separately in the repository are also available for reading.
 3. Install Python 3.10 or later. Open a terminal in the extracted folder.
 
